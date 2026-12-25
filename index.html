@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Math Escape - لعبة هروب تفاعلية تعتمد على ألغاز الدوال واللوغاريتمات.">
+  <meta name="theme-color" content="#0b1428">
+  <title>Math Escape | الهروب المستحيل</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="background-glow glow-one" aria-hidden="true"></div>
+  <div class="background-glow glow-two" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Math Escape - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-copy">
+          <strong>Math Escape</strong>
+          <small>الهروب المستحيل</small>
+        </span>
+      </a>
+      <span class="header-chip"><span class="chip-dot"></span> مغامرة رياضية تفاعلية</span>
+    </header>
+
+    <!-- شاشة البداية -->
+    <section id="startScreen" class="screen active" aria-labelledby="mainTitle">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> هل تستطيعين حل اللغز؟</p>
+          <h1 id="mainTitle">الهروب <span>المستحيل</span></h1>
+          <p class="hero-subtitle">Math Escape</p>
+          <p class="story">
+            استيقظتِ داخل مدرسة غامضة أُغلقت أبوابها! أمامكِ ثماني غرف،
+            وكل غرفة تحتوي على قفل رياضي. أجيبي عن الأسئلة وافتحي الأبواب
+            واحدًا تلو الآخر حتى تصلي إلى بوابة الخروج.
+          </p>
+
+          <div class="mission-list">
+            <div class="mission-item">
+              <span class="mission-icon">📈</span>
+              <span><strong>5 غرف للدوال</strong><small>تعرفي على شكل كل رسم بياني</small></span>
+            </div>
+            <div class="mission-item">
+              <span class="mission-icon">🔢</span>
+              <span><strong>3 غرف للوغاريتمات</strong><small>مسائل قصيرة وسهلة</small></span>
+            </div>
+            <div class="mission-item">
+              <span class="mission-icon">🏆</span>
+              <span><strong>80 نقطة ممكنة</strong><small>10 نقاط لكل إجابة صحيحة</small></span>
+            </div>
+          </div>
+
+          <button id="startButton" class="primary-button">
+            ابدئي المغامرة <span aria-hidden="true">←</span>
+          </button>
+          <p class="start-note">لا تقلقي، يمكنكِ طلب تلميح في أي غرفة.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="stars stars-a">✦　·　✧</div>
+          <div class="stars stars-b">·　✦　·</div>
+          <div class="school-sign">
+            <span class="sign-light"></span>
+            <span>مدرسة الألغاز</span>
+            <small>ممنوع الخروج قبل الحل!</small>
+          </div>
+          <div class="school-building">
+            <div class="roof"></div>
+            <div class="building-face">
+              <div class="school-window window-one"></div>
+              <div class="school-window window-two"></div>
+              <div class="school-window window-three"></div>
+              <div class="school-door">
+                <span class="door-knob"></span>
+              </div>
+            </div>
+            <div class="building-base"></div>
+          </div>
+          <div class="art-caption">كل إجابة صحيحة تقرّبكِ من الحرية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شاشة اللعب -->
+    <section id="gameScreen" class="screen" aria-labelledby="roomTitle">
+      <div class="game-topline">
+        <div>
+          <p class="eyebrow"><span></span> المهمة جارية</p>
+          <h2 class="game-heading">افتحي طريق الهروب</h2>
+        </div>
+        <div class="room-counter" id="roomCounter">الغرفة 1 من 8</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">النقاط</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⏱️</span>
+          <span class="stat-label">الوقت</span>
+          <strong id="timerValue" dir="ltr">00:00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🔓</span>
+          <span class="stat-label">الغرف المفتوحة</span>
+          <strong id="roomsValue">0 / 8</strong>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-heading">
+          <span>تقدم الهروب</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div
+          id="progressTrack"
+          class="progress-track"
+          role="progressbar"
+          aria-label="تقدم اللعبة"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <article class="game-card">
+        <div class="room-heading">
+          <div>
+            <span id="roomCategory" class="category-pill">الدوال</span>
+            <h2 id="roomTitle">الغرفة الأولى</h2>
+            <p id="roomSubtitle">حلّي اللغز لفتح الباب التالي.</p>
+          </div>
+          <div id="doorStatus" class="door-status" aria-label="الباب مغلق">
+            <span id="doorIcon" class="door-emoji" aria-hidden="true">🚪</span>
+            <small id="doorLabel">مغلق</small>
+          </div>
+        </div>
+
+        <div id="puzzleGrid" class="puzzle-grid">
+          <section id="graphPanel" class="graph-panel" aria-label="الرسم البياني">
+            <div class="panel-heading">
+              <span>الرسم البياني</span>
+              <span class="panel-tag">راقبي الشكل</span>
+            </div>
+            <div id="graphContainer" class="graph-container"></div>
+            <p id="graphCaption" class="graph-caption">انظري إلى شكل المنحنى.</p>
+          </section>
+
+          <section class="question-panel">
+            <p class="question-kicker">🔐 لغز القفل</p>
+            <h3 id="questionText">ما نوع الدالة التي يمثلها الرسم؟</h3>
+            <p class="choose-note">اختاري إجابة واحدة فقط:</p>
+            <div id="answerOptions" class="answer-options"></div>
+
+            <div id="feedback" class="feedback" role="status" aria-live="polite">
+              اختاري الإجابة التي ترينها صحيحة.
+            </div>
+
+            <div class="hint-box">
+              <button id="hintButton" class="hint-button" type="button">
+                <span aria-hidden="true">💡</span> أحتاج إلى تلميح
+              </button>
+              <p id="hintText" class="hint-text hidden"></p>
+            </div>
+
+            <div class="room-actions">
+              <button id="nextButton" class="primary-button next-button hidden" type="button">
+                الغرفة التالية <span aria-hidden="true">←</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <p class="game-footnote">تذكّري: خذي وقتك، واقرئي السؤال جيدًا قبل اختيار الإجابة.</p>
+    </section>
+
+    <!-- شاشة الفوز -->
+    <section id="winScreen" class="screen" aria-labelledby="winTitle">
+      <div class="win-card">
+        <div class="win-emblem" aria-hidden="true">🏆</div>
+        <p class="eyebrow centered"><span></span> تمت المهمة بنجاح <span></span></p>
+        <h2 id="winTitle">لقد هربتِ من المدرسة!</h2>
+        <p class="win-message">
+          أحسنتِ! حللتِ ألغاز الدوال واللوغاريتمات وفتحتِ جميع الأبواب.
+          أصبحتِ الآن بطلة Math Escape.
+        </p>
+
+        <div class="results-grid">
+          <div class="result-box">
+            <span>مجموع النقاط</span>
+            <strong id="finalScore">80 / 80</strong>
+          </div>
+          <div class="result-box">
+            <span>الوقت المستغرق</span>
+            <strong id="finalTime" dir="ltr">00:00</strong>
+          </div>
+          <div class="result-box">
+            <span>الغرف المكتملة</span>
+            <strong id="finalRooms">8 / 8</strong>
+          </div>
+        </div>
+
+        <button id="restartButton" class="primary-button restart-button" type="button">
+          <span aria-hidden="true">↻</span> إعادة اللعب
+        </button>
+        <p class="win-footer">Math Escape · الهروب المستحيل</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Math Escape</span>
+      <span>تعلّمي الرياضيات بطريقة ممتعة ✦</span>
+    </footer>
+  </main>
+</body>
+</html>
